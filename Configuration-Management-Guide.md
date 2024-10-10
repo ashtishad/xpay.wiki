@@ -1,5 +1,3 @@
-# Configuration Management Guide
-
 ## General Setup
 
 In all environments, we use a YAML configuration file named `config.yaml`. The application looks for this file in the project root directory.
