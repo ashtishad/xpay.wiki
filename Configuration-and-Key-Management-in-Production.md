@@ -1,7 +1,3 @@
-# Configuration and Key Management in Production
-
-This guide outlines strategies for securely managing configuration and sensitive data for the XPay application in production environments.
-
 ## Current Setup (Local Development)
 
 ```yaml
