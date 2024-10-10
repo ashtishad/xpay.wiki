@@ -2,13 +2,14 @@
 
 ## Development Guides
 
-- [Configuration Management](Configuration-Management-Guide)
-- [Configuration and Key Management in Production](Configuration-and-Key-Management-in-Production)
-- [Dockerfile Guide](Dockerfile-Guide)
-- [Generating Secrets](Generating-Secrets-Guide)
-- [GitHub Actions Test Workflow](GitHub-Actions-Test-Workflow-Guide)
-- [Linter Configuration](Linter-Configuration-Guide)
 - [Makefile Commands](Makefile-Commands-Guide)
+- [Configuration Management](Configuration-Management-Guide)
+- [Linter Configuration](Linter-Configuration-Guide)
+- [Dockerfile Guide](Dockerfile-Guide)
+- [GitHub Actions Test Workflow](GitHub-Actions-Test-Workflow-Guide)
+- [Configuration and Key Management in Production](Configuration-and-Key-Management-in-Production)
+- [Generating Secrets](Generating-Secrets-Guide)
+
 
 ## API Documentation
 
