@@ -1,5 +1,3 @@
-# XPay: Digital Wallet Wiki
-
 ## Development Guides
 
 - [Makefile Commands](Makefile-Commands-Guide)
