@@ -17,7 +17,7 @@ FROM golang:1.23.2-alpine3.20 AS builder
 
 **How**: Set a working directory for your application.
 ```dockerfile
-WORKDIR /app
+WORKDIR /build
 ```
 
 **Why**: Organizes files within the container and sets the context for subsequent commands.
@@ -45,7 +45,7 @@ RUN go mod download && go mod verify
 **How**: Copy application code and build the binary.
 ```dockerfile
 COPY . .
-RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o main main.go
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o xpay main.go
 ```
 
 **Why**: Builds a statically-linked binary optimized for size.
@@ -73,7 +73,7 @@ FROM alpine:3.20
 ```dockerfile
 RUN adduser -D ash
 USER ash
-WORKDIR /home/ash/app
+WORKDIR /home/ash
 ```
 
 **Why**: Enhances security by limiting potential damage from container breakouts.
@@ -86,9 +86,9 @@ WORKDIR /home/ash/app
 
 **How**: Copy built artifacts and set proper ownership.
 ```dockerfile
-COPY --chown=ash:ash --from=builder / .
-COPY --chown=ash:ash --from=builder /migrations ./migrations
-COPY --chown=ash:ash --from=builder /config.yaml .
+COPY --chown=ash:ash --from=builder /build/ .
+COPY --chown=ash:ash --from=builder /build/migrations ./migrations
+COPY --chown=ash:ash --from=builder /build/config.yaml .
 ```
 
 **Why**: Ensures the application files are owned by the non-root user.
@@ -114,7 +114,7 @@ EXPOSE 8080
 
 **How**: Set the entrypoint for your application.
 ```dockerfile
-ENTRYPOINT ["/home/ash/main"]
+ENTRYPOINT ["/home/ash/xpay"]
 CMD []
 ```
 
