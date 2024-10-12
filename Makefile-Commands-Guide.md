@@ -8,38 +8,30 @@
 ## Environment Variables
 
 ```makefile
-DB_URL=postgres://ash:samplepass@localhost:5432/xpay?sslmode=disable
+DB_URL=postgres://user:password@host:port/dbname?sslmode=disable&timezone=UTC
 ```
 
 This variable sets the database connection string for local development. It's used in database migration commands.
 
 ## Docker Compose Commands
 
-### Start Application (Without Live Reload)
+### Start Application
 ```makefile
 up:
-	@docker compose up --build
+	@docker compose up
 ```
-**Purpose**: Starts all services defined in docker-compose.yaml, building images if necessary.
+**Purpose**: Starts all services defined in compose.yaml.
 **Usage**: `make up`
 
-### Start Application with Live Reload
-```makefile
-watch:
-	@docker compose -f compose.yaml -f compose.dev.yaml up --build
-```
-**Purpose**: Starts the application with live reloading for development.
-**Usage**: `make watch`
-
-### Stop Docker Compose Services
+### Stop Application
 ```makefile
 down:
 	@docker compose down
 ```
-**Purpose**: Stops all running docker-compose services.
+**Purpose**: Stops all running docker compose services.
 **Usage**: `make down`
 
-### Stop and Remove Docker Compose Services and Volumes
+### Stop and Remove Data
 ```makefile
 down-data:
 	@docker compose down -v --remove-orphans
@@ -124,12 +116,11 @@ migrate-create: check_and_install_migrate
 
 ## Best Practices
 
-1. Use `make watch` during development for live reloading.
-2. Use `make up` for running the application without live reloading.
-3. Always run `make test` and `make lint` before committing changes.
-4. Run `make migrate-up` after pulling new changes to keep your database schema up-to-date.
-5. Use `make swagger` to update API documentation when endpoints change.
-6. Run `make setup-hooks` after cloning the repository to set up Git hooks.
+1. Use `make up` to start the application and its dependencies.
+2. Always run `make test` and `make lint` before committing changes.
+3. Run `make migrate-up` after pulling new changes to keep your database schema up-to-date.
+4. Use `make swagger` to update API documentation when endpoints change.
+5. Run `make setup-hooks` after cloning the repository to set up Git hooks.
 
 ## Troubleshooting
 
