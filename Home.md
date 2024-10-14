@@ -4,6 +4,7 @@
 - [Configuration Management](Configuration-Management-Guide)
 - [Linter Configuration](Linter-Configuration-Guide)
 - [Dockerfile Guide](Dockerfile-Guide)
+- [Role-Based Access Control/RBAC](Role‐based-Access-Control-(RBAC))
 - [GitHub Actions Test Workflow](GitHub-Actions-Test-Workflow-Guide)
 - [Configuration and Key Management in Production](Configuration-and-Key-Management-in-Production)
 - [Generating Secrets](Generating-Secrets-Guide)
